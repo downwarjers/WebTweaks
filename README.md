@@ -60,6 +60,11 @@
 * **說明**: 巴哈姆特動畫瘋同步到 AniList。支援系列設定、自動計算集數、自動日期匹配、深色模式UI(Beta 版本)
 * **安裝**: [點此安裝](https://raw.githubusercontent.com/downwarjers/WebTweaks/main/UserScripts/bahamut-anime-to-anilist-sync/bahamut-anime-to-anilist-sync-beta.user.js)
 
+### 百度百科分集劇情全部展開
+* **資料夾名稱**: `baidu-baike-expand-all-plots`
+* **說明**: 自動將百度百科分集劇情的分頁標籤內容依序全部載入並合併顯示，隱藏分頁按鈕
+* **安裝**: [點此安裝](https://raw.githubusercontent.com/downwarjers/WebTweaks/main/UserScripts/baidu-baike-expand-all-plots/baidu-baike-expand-all-plots.user.js)
+
 ### Bilibili Video Fix Negative Color
 * **資料夾名稱**: `bilibili-video-negative-color`
 * **說明**: 解決 Bilibili 影片顏色異常或提供負片效果。在播放器的「設定」選單（關燈模式旁）新增「反轉顏色」開關。透過注入 CSS `filter: invert(100%) hue-rotate(180deg)` 實現畫面反轉。
@@ -74,6 +79,11 @@
 * **資料夾名稱**: `disp-bbs-redirect-to-pttweb`
 * **說明**: 瀏覽 Disp.cc 時，若文章來源顯示為 PTT (`ptt.cc`)，點擊該連結會自動轉址到 `pttweb.cc` (網頁版 PTT 備份站)，避免 PTT 原站的年齡驗證阻擋。精確比對「※ 文章網址:」文字，確保只針對文章底部的來源連結進行處理。
 * **安裝**: [點此安裝](https://raw.githubusercontent.com/downwarjers/WebTweaks/main/UserScripts/disp-bbs-redirect-to-pttweb/disp-bbs-redirect-to-pttweb.user.js)
+
+### DudooEat 增強版
+* **資料夾名稱**: `dudooeat-enhancer`
+* **說明**: 進入首頁自動點擊「目前位置」、中鍵與 Ctrl+左鍵開新分頁、滾動到底部自動載入更多餐廳
+* **安裝**: [點此安裝](https://raw.githubusercontent.com/downwarjers/WebTweaks/main/UserScripts/dudooeat-enhancer/dudooeat-enhancer.user.js)
 
 ### 電子發票平台 - 自動顯示100筆
 * **資料夾名稱**: `einvoice-auto-show-100`
