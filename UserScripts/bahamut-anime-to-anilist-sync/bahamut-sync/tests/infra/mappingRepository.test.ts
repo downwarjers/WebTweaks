@@ -135,4 +135,24 @@ describe('MappingRepository & Valibot schemas', () => {
     expect((local['16498'] as MappingEntry).sources.baha?.skips?.['11609']).toBeDefined();
     expect(repo.toggleSkip(999999, 12345)).toBe(false);
   });
+
+  it('falls back to default remote Mapping DB URL when unset or empty', async () => {
+    expect(repo.getDbStatus().remoteUrl).toBe(CONSTANTS.DEFAULTS.MAPPING_DB_URL);
+
+    storage.set(CONSTANTS.KEYS.MAPPING_DB_URL, '   ');
+    expect(repo.getDbStatus().remoteUrl).toBe(CONSTANTS.DEFAULTS.MAPPING_DB_URL);
+
+    const http = new MockHttpClient();
+    const repoWithHttp = new MappingRepository(storage, http);
+    http.handler = () => ({
+      status: 200,
+      statusText: 'OK',
+      responseText: JSON.stringify({ '16498': sampleRemoteEntry }),
+      response: '',
+      responseHeaders: '',
+    });
+
+    await repoWithHttp.fetchRemoteDb(true);
+    expect(http.requests[0]?.url).toBe(CONSTANTS.DEFAULTS.MAPPING_DB_URL);
+  });
 });

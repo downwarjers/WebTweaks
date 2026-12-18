@@ -31,6 +31,7 @@ export default defineConfig({
           'myanimelist.net',
           'cal.syoboi.jp',
           'ja.wikipedia.org',
+          'raw.githubusercontent.com',
           '*',
         ],
         icon: 'https://ani.gamer.com.tw/apple-touch-icon-144.jpg',

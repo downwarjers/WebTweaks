@@ -44,12 +44,17 @@ export class SettingsStore {
         v.boolean(),
         CONSTANTS.DEFAULTS.SHOW_INLINE_INFO,
       ),
-      mappingDbUrl: storage.getValidated(
-        CONSTANTS.KEYS.MAPPING_DB_URL,
-        v.string(),
-        CONSTANTS.DEFAULTS.MAPPING_DB_URL,
-      ),
+      mappingDbUrl: this.readMappingDbUrl(),
     });
+  }
+
+  private readMappingDbUrl(): string {
+    const stored = this.storage.getValidated(
+      CONSTANTS.KEYS.MAPPING_DB_URL,
+      v.string(),
+      CONSTANTS.DEFAULTS.MAPPING_DB_URL,
+    );
+    return stored.trim() || CONSTANTS.DEFAULTS.MAPPING_DB_URL;
   }
 
   setToken(token: string): void {
@@ -90,9 +95,16 @@ export class SettingsStore {
   }
 
   setMappingDbUrl(url: string): void {
-    const trimmed = url.trim();
-    this.syncSettings.value = { ...this.syncSettings.value, mappingDbUrl: trimmed };
-    this.storage.set(CONSTANTS.KEYS.MAPPING_DB_URL, trimmed);
+    const resolved = url.trim() || CONSTANTS.DEFAULTS.MAPPING_DB_URL;
+    this.syncSettings.value = { ...this.syncSettings.value, mappingDbUrl: resolved };
+    this.storage.set(CONSTANTS.KEYS.MAPPING_DB_URL, resolved);
+  }
+
+  resetMappingDbUrl(): string {
+    const defaultUrl = CONSTANTS.DEFAULTS.MAPPING_DB_URL;
+    this.syncSettings.value = { ...this.syncSettings.value, mappingDbUrl: defaultUrl };
+    this.storage.set(CONSTANTS.KEYS.MAPPING_DB_URL, defaultUrl);
+    return defaultUrl;
   }
 
   setShowAllSeries(show: boolean): void {
@@ -128,11 +140,7 @@ export class SettingsStore {
         v.boolean(),
         CONSTANTS.DEFAULTS.SHOW_INLINE_INFO,
       ),
-      mappingDbUrl: this.storage.getValidated(
-        CONSTANTS.KEYS.MAPPING_DB_URL,
-        v.string(),
-        CONSTANTS.DEFAULTS.MAPPING_DB_URL,
-      ),
+      mappingDbUrl: this.readMappingDbUrl(),
     };
   }
 }

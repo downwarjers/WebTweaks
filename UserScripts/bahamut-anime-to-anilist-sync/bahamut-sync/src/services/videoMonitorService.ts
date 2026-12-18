@@ -123,7 +123,17 @@ export class VideoMonitorService {
       return;
     }
 
-    const pageEpisodes = BahaPageAdapter.getEpisodeList();
+    let pageEpisodes = BahaPageAdapter.getEpisodeList();
+    if (pageEpisodes.length === 0) {
+      await BahaPageAdapter.waitForElement(
+        `${CONSTANTS.SELECTORS.BAHA.PAGE.seasonList} a[href*="sn="]`,
+        2000,
+      );
+      if (requestId !== this.session.currentRequestId) {
+        return;
+      }
+      pageEpisodes = BahaPageAdapter.getEpisodeList();
+    }
     this.session.pageEpisodes.value = pageEpisodes;
     const urlSn = this.session.currentUrlSn.value;
     const currentSn = urlSn ? parseInt(urlSn, 10) : NaN;

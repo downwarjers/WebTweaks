@@ -100,12 +100,9 @@ export function SettingsTab() {
   };
 
   const handleFetchMappingDb = async (): Promise<void> => {
-    const url = mappingDbUrl.trim();
-    settings.setMappingDbUrl(url);
-    if (!url) {
-      ui.showToast('⚠️ 請先輸入遠端 format.json URL');
-      return;
-    }
+    settings.setMappingDbUrl(mappingDbUrl);
+    const effectiveUrl = settings.syncSettings.value.mappingDbUrl;
+    setMappingDbUrl(effectiveUrl);
     setFetchingDb(true);
     try {
       await repo.fetchRemoteDb(true);
@@ -116,6 +113,13 @@ export function SettingsTab() {
     } finally {
       setFetchingDb(false);
     }
+  };
+
+  const handleResetMappingDbUrl = (): void => {
+    const defaultUrl = settings.resetMappingDbUrl();
+    setMappingDbUrl(defaultUrl);
+    setDbStatus(repo.getDbStatus());
+    ui.showToast('↩️ 已回復預設對照表網址');
   };
 
   const handleExportDownload = (): void => {
@@ -444,6 +448,15 @@ export function SettingsTab() {
             onClick={() => void handleFetchMappingDb()}
           >
             {fetchingDb ? '更新中...' : '立即更新對照表'}
+          </button>
+          <button
+            id="btn-reset-mapping-db-url"
+            class="al-btn al-btn-outline al-btn-sm"
+            style={{ height: '36px' }}
+            title="回復預設遠端對照表網址"
+            onClick={handleResetMappingDbUrl}
+          >
+            ↩️ 回復預設
           </button>
         </div>
 

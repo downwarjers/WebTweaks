@@ -113,6 +113,7 @@ export const CONSTANTS = {
     CUSTOM_PCT: 80,
     OVERRIDE_MODE: 'protect' as const,
     SHOW_INLINE_INFO: false,
-    MAPPING_DB_URL: '',
+    MAPPING_DB_URL:
+      'https://raw.githubusercontent.com/downwarjers/WebTweaks/main/UserScripts/bahamut-anime-to-anilist-sync/data/anime-info.json',
   },
 } as const;

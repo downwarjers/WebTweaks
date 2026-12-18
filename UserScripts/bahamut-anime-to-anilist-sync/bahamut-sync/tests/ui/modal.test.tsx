@@ -127,4 +127,24 @@ describe('Preact UI: NavbarTrigger & Modal', () => {
     expect(sourceLink?.getAttribute('href')).toBe('https://cal.syoboi.jp/tid/2980');
     expect(sourceLink?.getAttribute('target')).toBe('_blank');
   });
+
+  it('resets Mapping DB URL to default in SettingsTab', () => {
+    container.settings.setMappingDbUrl('https://example.com/custom.json');
+    container.ui.openModal('settings');
+
+    render(
+      <AppContext.Provider value={container}>
+        <Modal />
+      </AppContext.Provider>,
+    );
+
+    const urlInput = document.getElementById('set-mapping-db-url') as HTMLInputElement;
+    expect(urlInput.value).toBe('https://example.com/custom.json');
+
+    fireEvent.click(document.getElementById('btn-reset-mapping-db-url')!);
+    expect(urlInput.value).toBe(CONSTANTS.DEFAULTS.MAPPING_DB_URL);
+    expect(container.settings.syncSettings.value.mappingDbUrl).toBe(
+      CONSTANTS.DEFAULTS.MAPPING_DB_URL,
+    );
+  });
 });

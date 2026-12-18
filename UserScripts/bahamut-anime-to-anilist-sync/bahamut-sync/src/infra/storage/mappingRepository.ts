@@ -123,14 +123,16 @@ export class MappingRepository implements MappingStorePort {
     return merged;
   }
 
-  async fetchRemoteDb(force = false): Promise<MappingDatabase> {
-    const url = this.storage.get<string>(
+  private getEffectiveRemoteUrl(): string {
+    const raw = this.storage.get<string>(
       CONSTANTS.KEYS.MAPPING_DB_URL,
       CONSTANTS.DEFAULTS.MAPPING_DB_URL,
     );
-    if (!url || !url.trim()) {
-      return this.getRemoteDb();
-    }
+    return raw && raw.trim() ? raw.trim() : CONSTANTS.DEFAULTS.MAPPING_DB_URL;
+  }
+
+  async fetchRemoteDb(force = false): Promise<MappingDatabase> {
+    const url = this.getEffectiveRemoteUrl();
 
     const fetchedAt = this.storage.get<number | null>(CONSTANTS.KEYS.MAPPING_DB_FETCHED_AT, null);
     const now = Date.now();
@@ -400,10 +402,7 @@ export class MappingRepository implements MappingStorePort {
   }
 
   getDbStatus(): MappingDbStatus {
-    const remoteUrl = this.storage.get<string>(
-      CONSTANTS.KEYS.MAPPING_DB_URL,
-      CONSTANTS.DEFAULTS.MAPPING_DB_URL,
-    );
+    const remoteUrl = this.getEffectiveRemoteUrl();
     const fetchedAt = this.storage.get<number | null>(CONSTANTS.KEYS.MAPPING_DB_FETCHED_AT, null);
     const remoteCount = getDatabaseEntries(this.getRemoteDb()).length;
     const localCount = getDatabaseEntries(this.getLocalDb()).length;

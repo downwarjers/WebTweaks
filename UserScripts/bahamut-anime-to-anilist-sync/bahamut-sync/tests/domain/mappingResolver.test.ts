@@ -69,14 +69,14 @@ describe('mappingResolver (4-tier resolution)', () => {
     }
   });
 
-  it('Tier 2: returns MAPPED when currentSn is already in episodes', async () => {
+  it('Tier 2: returns MAPPED when currentSn is already in episodes without missing page episodes', async () => {
     storage.set(CONSTANTS.KEYS.MAPPING_DB_REMOTE_CACHE, { '16498': baseEntry });
 
     const res = await resolveMapping(
       {
         bahaId: 953,
         currentSn: 11591,
-        pageEpisodes: samplePageEpisodes,
+        pageEpisodes: samplePageEpisodes.slice(0, 2),
       },
       repo,
     );
@@ -204,6 +204,54 @@ describe('mappingResolver (4-tier resolution)', () => {
     expect(res).toEqual({
       status: 'UNBOUND',
       sn: 11590,
+    });
+  });
+
+  it('auto-fills all missing page episodes into local DB as delta even when watching an already-mapped episode', async () => {
+    storage.set(CONSTANTS.KEYS.MAPPING_DB_REMOTE_CACHE, { '16498': baseEntry });
+    const airingPageEpisodes: PageEpisodeItem[] = [
+      { sn: 11590, label: '1', numericEp: 1, isDecimal: false },
+      { sn: 11591, label: '2', numericEp: 2, isDecimal: false },
+      { sn: 11600, label: '11', numericEp: 11, isDecimal: false },
+      { sn: 11601, label: '12', numericEp: 12, isDecimal: false },
+    ];
+    const mockChain: AniListMedia[] = [
+      {
+        id: 16498,
+        title: { native: '進撃の巨人', romaji: 'Shingeki no Kyojin' },
+        format: 'TV',
+        episodes: 12,
+      },
+    ];
+
+    const res = await resolveMapping(
+      {
+        bahaId: 953,
+        currentSn: 11591,
+        pageEpisodes: airingPageEpisodes,
+        getSequelChain: async () => mockChain,
+      },
+      repo,
+    );
+
+    expect(res.status).toBe('MAPPED');
+    if (res.status === 'MAPPED') {
+      expect(res.episode).toBe(2);
+      expect(res.source).toBe('merged');
+    }
+
+    const localEntry = repo.getLocalDb()['16498'] as MappingEntry;
+    expect(localEntry.sources.baha?.episodes).toEqual({
+      '11': 11600,
+      '12': 11601,
+    });
+
+    const mergedEntry = repo.getEntry(16498)?.entry;
+    expect(mergedEntry?.sources.baha?.episodes).toEqual({
+      '1': 11590,
+      '2': 11591,
+      '11': 11600,
+      '12': 11601,
     });
   });
 });
