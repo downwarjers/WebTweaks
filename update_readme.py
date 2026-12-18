@@ -100,14 +100,11 @@ def main():
     scripts = []
     styles = []
 
+    IGNORED_DIRS = {'.git', 'legacy', 'node_modules', 'dist', '.venv'}
+
     # 遍歷目錄
     for root, dirs, files in os.walk(ROOT_DIR):
-        if '.git' in root:
-            continue
-        
-        # 為了確保 os.walk 的順序穩定（如果你希望完全依照作業系統順序），這裡可以不排序
-        # 但通常為了美觀，還是建議讓 dirs 也排序一下
-        dirs.sort() 
+        dirs[:] = sorted(d for d in dirs if d not in IGNORED_DIRS)
 
         for file in files:
             filepath = os.path.join(root, file)
