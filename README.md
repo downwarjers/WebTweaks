@@ -50,6 +50,11 @@
 * **說明**: 在巴哈姆特留言標題旁新增「全部展開」按鈕，支援遞迴展開歷史留言、子回覆、閱讀更多，並可切換是否自動開啟爭議折疊留言。
 * **安裝**: [點此安裝](https://raw.githubusercontent.com/downwarjers/WebTweaks/main/UserScripts/bahamut-anime-auto-expand-comments/bahamut-anime-auto-expand-comments.user.js)
 
+### Bahamut Anime to AniList Sync
+* **資料夾名稱**: `bahamut-anime-to-anilist-sync`
+* **說明**: 巴哈姆特動畫瘋同步到 AniList。支援系列設定、自動計算集數、自動日期匹配、深色模式UI
+* **安裝**: [點此安裝](https://update.greasyfork.org/scripts/563959/Bahamut%20Anime%20to%20AniList%20Sync.user.js)
+
 ### 百度百科分集劇情全部展開
 * **資料夾名稱**: `baidu-baike-expand-all-plots`
 * **說明**: 自動將百度百科分集劇情的分頁標籤內容依序全部載入並合併顯示，隱藏分頁按鈕
