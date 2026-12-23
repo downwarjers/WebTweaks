@@ -160,6 +160,11 @@
 * **說明**: 批次匯入影片至指定清單，並自動掃描帳號內所有播放清單，確保影片在全域收藏中不重複。
 * **安裝**: [點此安裝](https://raw.githubusercontent.com/downwarjers/WebTweaks/main/UserScripts/youtube-playlist-auto-importer/youtube-playlist-auto-importer.user.js)
 
+### YouTube 播放清單互斥控制器
+* **資料夾名稱**: `youtube-playlist-mutex`
+* **說明**: 確保單部影片僅存在於單一自訂播放清單，加入新清單時自動取消其他已選取清單。
+* **安裝**: [點此安裝](https://raw.githubusercontent.com/downwarjers/WebTweaks/main/UserScripts/youtube-playlist-mutex/youtube-playlist-mutex.user.js)
+
 ### YouTube 影片儲存按鈕強制顯示
 * **資料夾名稱**: `youtube-save-button-fixer`
 * **說明**: 強制在 YouTube 影片操作列顯示「儲存」（加入播放清單）按鈕。當視窗縮放導致按鈕被收入「...」選單時，自動複製並生成一個獨立的按鈕置於操作列上。
