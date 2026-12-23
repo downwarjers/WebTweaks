@@ -1,11 +1,12 @@
 // ==UserScript==
 // @name         YouTube 原始日期顯示
 // @namespace    https://github.com/downwarjers/WebTweaks
-// @version      0.3
+// @version      0.4
 // @description  將影片原始日期顯示在下方
 // @author       downwarjers
 // @license      MIT
 // @match        https://www.youtube.com/*
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=youtube.com
 // @grant        GM_xmlhttpRequest
 // @connect      www.youtube.com
 // @run-at       document-end
