@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         AniList to OTT Sites
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      2.3.0
 // @description  AniList 清單新增外部OTT按鈕，直接跳轉搜尋作品，支援巴哈自動跳轉集數
 // @author       downwarjers

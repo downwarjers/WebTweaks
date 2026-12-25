@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Bilibili Video Fix Negative Color
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      1.3.4
 // @description  解決 Bilibili 影片顏色異常或提供負片效果。在播放器的「設定」選單（關燈模式旁）新增「反轉顏色」開關。透過注入 CSS `filter: invert(100%) hue-rotate(180deg)` 實現畫面反轉。
 // @author       downwarjers

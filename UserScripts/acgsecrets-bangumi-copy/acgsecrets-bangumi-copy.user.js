@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name        ACGSecrets Bangumi 分類抓取
-// @namespace   https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version     2.3.5
 // @description 針對 ACGSecrets.hk 網站，依據作品標籤（如「續作」、「新作」、「家長指引」）與名稱規則（正則表達式判斷季數、篇章），將新番列表自動分類為八大類。在頁面右下角提供「複製分類結果」與「下載 txt」按鈕。
 // @author      downwarjers

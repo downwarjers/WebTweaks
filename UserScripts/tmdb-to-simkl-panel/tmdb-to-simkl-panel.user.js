@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         TMDB to Simkl 面板
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      0.2
 // @description  在 TMDB 影劇頁面插入獨立的 Simkl 控制面板，支援一鍵快速跳轉搜尋
 // @author       downwarjers

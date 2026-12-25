@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         YouTube 影片儲存按鈕強制顯示
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      2.4.0
 // @description  強制在 YouTube 影片操作列顯示「儲存」（加入播放清單）按鈕。當視窗縮放導致按鈕被收入「...」選單時，自動複製並生成一個獨立的按鈕置於操作列上。
 // @author       downwarjers

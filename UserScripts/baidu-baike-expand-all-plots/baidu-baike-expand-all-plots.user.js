@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         百度百科分集劇情全部展開
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      0.1
 // @description  自動將百度百科分集劇情的分頁標籤內容依序全部載入並合併顯示，隱藏分頁按鈕
 // @author       downwarjers

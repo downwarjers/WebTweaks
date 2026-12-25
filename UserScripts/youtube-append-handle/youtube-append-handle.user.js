@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         YouTube: Append Handle
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      2.3.1
 // @description  搭配 "Restore YouTube Username" 使用。自動將 Handle 解碼並同步顯示在名稱後方，並支援點擊複製
 // @author       downwarjers

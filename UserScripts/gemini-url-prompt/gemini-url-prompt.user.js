@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Gemini 網址提示詞
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      2.2.1
 // @description  自動化 Gemini 輸入與發送工具。支援透過 URL 參數自動填入指令、強制切換至新對話視窗、自動切換模型（如 Pro）、開啟臨時對話模式。內建 UI 遮罩以防止誤觸
 // @author       downwarjers

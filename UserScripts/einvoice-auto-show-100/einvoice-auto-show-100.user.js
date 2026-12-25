@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         電子發票平台 - 自動顯示100筆
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      1.1.1
 // @description  自動將列表顯示筆數切換為 100 筆並執行
 // @author       downwarjers

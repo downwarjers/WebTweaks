@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         巴哈姆特留言板自動展開工具
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      0.1.2
 // @description  在巴哈姆特留言標題旁新增「全部展開」按鈕，支援遞迴展開歷史留言、子回覆、閱讀更多，並可切換是否自動開啟爭議折疊留言。
 // @author       downwarjers

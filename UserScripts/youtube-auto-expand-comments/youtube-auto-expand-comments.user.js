@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         YouTube 自動展開所有留言
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      3.9.4
 // @description  自動展開 YouTube 留言。已修復畫面亂跳及無限展開隱藏的迴圈問題。
 // @author       downwarjers

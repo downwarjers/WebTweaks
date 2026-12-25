@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         YouTube Save Button Logic Replacer
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      0.10.1
 // @description  完全替換 YouTube 影片下方的儲存按鈕，重新安裝一個直接注入 addToPlaylistServiceEndpoint 指令的新按鈕，從底層邏輯接管儲存功能。
 // @author       downwarjers

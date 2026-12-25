@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Manga-Zip Detail Page Follow Button
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      4.1.1
 // @description  在詳情頁新增追蹤按鈕，並自動同步「已追蹤/未追蹤」的原始狀態。
 // @author       downwarjers

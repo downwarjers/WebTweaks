@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         電子發票平台 - 年度發票儀表板
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      3.3.1
 // @description  自動查詢近 7 個月區間發票
 // @author       downwarjers

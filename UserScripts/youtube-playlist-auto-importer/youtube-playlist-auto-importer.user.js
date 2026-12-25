@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         YouTube 影片庫自動化匯入撥放清單工具
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      1.2.0
 // @description  批次匯入影片至指定清單，並自動掃描帳號內所有播放清單，確保影片在全域收藏中不重複。
 // @author       downwarjers

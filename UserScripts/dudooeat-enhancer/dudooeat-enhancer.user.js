@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         DudooEat 增強版
-// @namespace    https://github.com/downwarjers/WebTweaks
+// @namespace    https://github.com/downwarjers
 // @version      0.1
 // @description  進入首頁自動點擊「目前位置」、中鍵與 Ctrl+左鍵開新分頁、滾動到底部自動載入更多餐廳
 // @author       downwarjers
