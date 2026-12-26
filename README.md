@@ -32,7 +32,7 @@
 
 ### AniList to OTT Sites
 * **資料夾名稱**: `anilist-external-ott-services`
-* **說明**: AniList 清單新增外部OTT按鈕，直接跳轉搜尋作品，支援巴哈自動跳轉集數
+* **說明**: AniList 清單新增外部OTT按鈕，支援對照表直連跳轉與巴哈自動跳轉集數
 * **安裝**: [點此安裝](https://raw.githubusercontent.com/downwarjers/WebTweaks/main/UserScripts/anilist-external-ott-services/anilist-external-ott-services.user.js)
 
 ### 巴哈姆特 - 自動關閉簽到視窗
