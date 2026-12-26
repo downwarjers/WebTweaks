@@ -1,15 +1,19 @@
 // ==UserScript==
 // @name         AniList to OTT Sites
 // @namespace    https://github.com/downwarjers
-// @version      2.3.0
-// @description  AniList 清單新增外部OTT按鈕，直接跳轉搜尋作品，支援巴哈自動跳轉集數
+// @version      2.4.0
+// @description  AniList 清單新增外部OTT按鈕，支援對照表直連跳轉與巴哈自動跳轉集數
 // @author       downwarjers
 // @license      MIT
 // @match        https://anilist.co/*
 // @grant        GM_xmlhttpRequest
 // @grant        GM_openInTab
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @grant        GM_registerMenuCommand
 // @connect      ani.gamer.com.tw
 // @connect      anilist.co
+// @connect      raw.githubusercontent.com
 // @downloadURL  https://raw.githubusercontent.com/downwarjers/WebTweaks/main/UserScripts/anilist-external-ott-services/anilist-external-ott-services.user.js
 // @updateURL    https://raw.githubusercontent.com/downwarjers/WebTweaks/main/UserScripts/anilist-external-ott-services/anilist-external-ott-services.user.js
 // ==/UserScript==
@@ -18,8 +22,18 @@
   'use strict';
 
   // ==========================================
-  // 設定區 (按鈕定義)
+  // 設定區 (按鈕定義與對照表設定)
   // ==========================================
+  const MAPPING_URL =
+    'https://raw.githubusercontent.com/downwarjers/bahamut-anilist-toolkit/main/bahamut-anime-to-anilist-sync/data/anime-mappings.json';
+  const MAPPING_CACHE_KEY = 'ANILIST_OTT_BAHA_MAPPINGS';
+  const MAPPING_CACHE_TIME_KEY = 'ANILIST_OTT_BAHA_MAPPINGS_UPDATED_AT';
+  const MAPPING_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+
+  let animeMappings = null;
+  let isFetchingMappings = false;
+  const bahaTooltipEntries = [];
+
   const services = [
     {
       id: 'bahamut',
@@ -27,7 +41,22 @@
       color: '#00b4d8', // 藍色
       hoverColor: '#0077b6',
       tooltip: '前往巴哈姆特動畫瘋 (智慧跳轉)',
+      getTooltip: (animeUrl, progress) => getBahaTooltip(animeUrl, progress),
       action: (title, progress, btn, animeUrl) => {
+        const target = resolveBahaJumpTarget(animeUrl, progress);
+
+        if (target.mode === 'episode') {
+          GM_openInTab(target.url, { active: true });
+          return;
+        }
+
+        if (target.mode === 'anime') {
+          const originalText = btn.innerText;
+          btn.innerText = '...';
+          fetchBahaEpisode(target.url, progress, target.url, btn, originalText);
+          return;
+        }
+
         const cleanTitleText = cleanTitle(title);
         getSmartDate(animeUrl, (aniDate) => {
           runBahaLogic(cleanTitleText, progress, btn, aniDate);
@@ -46,6 +75,180 @@
       },
     },
   ];
+
+  // ==========================================
+  // === 0. 對照表快取與查詢 ===
+  // ==========================================
+
+  function extractAniListId(animeUrl) {
+    const source = animeUrl || window.location.pathname;
+    if (!source) {
+      return null;
+    }
+    const idMatch = source.match(/\/anime\/(\d+)/);
+    return idMatch ? idMatch[1] : null;
+  }
+
+  function getBahaMapping(animeUrl) {
+    if (!animeMappings) {
+      return null;
+    }
+    const id = extractAniListId(animeUrl);
+    if (!id) {
+      return null;
+    }
+    return animeMappings[id]?.sources?.baha || null;
+  }
+
+  function getTargetEpisodeNumber(progress) {
+    return progress > 0 ? progress : 1;
+  }
+
+  function resolveBahaJumpTarget(animeUrl, progress) {
+    const baha = getBahaMapping(animeUrl);
+    if (!baha) {
+      return { mode: 'search' };
+    }
+
+    const targetEp = getTargetEpisodeNumber(progress);
+    const epSn = baha.episodes ? baha.episodes[String(targetEp)] : null;
+    if (epSn) {
+      return {
+        mode: 'episode',
+        url: `https://ani.gamer.com.tw/animeVideo.php?sn=${epSn}`,
+        episode: targetEp,
+        bahaId: baha.bahaId || null,
+      };
+    }
+
+    if (baha.bahaId) {
+      return {
+        mode: 'anime',
+        url: `https://ani.gamer.com.tw/animeRef.php?sn=${baha.bahaId}`,
+        episode: targetEp,
+        bahaId: baha.bahaId,
+      };
+    }
+
+    return { mode: 'search' };
+  }
+
+  function getBahaTooltip(animeUrl, progress) {
+    const target = resolveBahaJumpTarget(animeUrl, progress);
+    if (target.mode === 'episode') {
+      return `前往巴哈姆特動畫瘋（直連 / 第 ${target.episode} 集）`;
+    }
+    if (target.mode === 'anime') {
+      return `前往巴哈姆特動畫瘋（直連作品頁 / 即時查詢第 ${target.episode} 集）`;
+    }
+    return '前往巴哈姆特動畫瘋（模糊搜尋）';
+  }
+
+  function refreshAllBahaTooltips() {
+    for (let i = bahaTooltipEntries.length - 1; i >= 0; i--) {
+      const entry = bahaTooltipEntries[i];
+      if (!entry.btn.isConnected) {
+        bahaTooltipEntries.splice(i, 1);
+        continue;
+      }
+      entry.update();
+    }
+  }
+
+  function loadMappingsFromCache() {
+    try {
+      const cached = GM_getValue(MAPPING_CACHE_KEY, null);
+      if (cached && typeof cached === 'object' && !Array.isArray(cached)) {
+        animeMappings = cached;
+        return true;
+      }
+    } catch (e) {
+      console.error('[AniList-OTT] 讀取對照表快取失敗:', e);
+    }
+    return false;
+  }
+
+  function shouldRefreshMappings() {
+    if (!animeMappings) {
+      return true;
+    }
+    try {
+      const updatedAt = Number(GM_getValue(MAPPING_CACHE_TIME_KEY, 0));
+      if (!updatedAt || Number.isNaN(updatedAt)) {
+        return true;
+      }
+      return Date.now() - updatedAt >= MAPPING_CACHE_TTL_MS;
+    } catch (e) {
+      console.error('[AniList-OTT] 讀取對照表更新時間失敗:', e);
+      return true;
+    }
+  }
+
+  function fetchMappings({ notify = false } = {}) {
+    if (isFetchingMappings) {
+      if (notify) {
+        alert('巴哈姆特對照表正在更新中，請稍候...');
+      }
+      return;
+    }
+
+    isFetchingMappings = true;
+    GM_xmlhttpRequest({
+      method: 'GET',
+      url: MAPPING_URL,
+      onload: function (response) {
+        isFetchingMappings = false;
+        if (response.status !== 200) {
+          console.error(`[AniList-OTT] 對照表下載失敗 Status: ${response.status}`);
+          if (notify) {
+            alert(`巴哈姆特對照表更新失敗（HTTP ${response.status}）`);
+          }
+          return;
+        }
+
+        try {
+          const parsed = JSON.parse(response.responseText);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error('Invalid mappings JSON format');
+          }
+
+          animeMappings = parsed;
+          GM_setValue(MAPPING_CACHE_KEY, parsed);
+          GM_setValue(MAPPING_CACHE_TIME_KEY, Date.now());
+          refreshAllBahaTooltips();
+
+          const count = Object.keys(parsed).length;
+          if (notify) {
+            alert(`巴哈姆特對照表更新完成，共 ${count} 筆作品。`);
+          }
+        } catch (e) {
+          console.error('[AniList-OTT] 對照表解析錯誤:', e);
+          if (notify) {
+            alert('巴哈姆特對照表解析失敗，請稍後再試。');
+          }
+        }
+      },
+      onerror: function (err) {
+        isFetchingMappings = false;
+        console.error('[AniList-OTT] 對照表連線錯誤:', err);
+        if (notify) {
+          alert('巴哈姆特對照表連線失敗，請檢查網路狀態。');
+        }
+      },
+    });
+  }
+
+  function initMappingStore() {
+    loadMappingsFromCache();
+    if (shouldRefreshMappings()) {
+      fetchMappings();
+    }
+    if (typeof GM_registerMenuCommand === 'function') {
+      GM_registerMenuCommand('更新巴哈姆特對照表', () => {
+        fetchMappings({ notify: true });
+      });
+    }
+  }
 
   // ==========================================
   // === 0. 輔助函式區 ===
@@ -277,6 +480,8 @@
   // ==========================================
   // === 2. 主程式 (介面渲染) ===
   // ==========================================
+  initMappingStore();
+
   const observer = new MutationObserver(() => {
     initButtons();
   });
@@ -470,15 +675,27 @@
       const btn = document.createElement('span');
       btn.className = `link-btn btn-${service.id}`;
       btn.innerText = service.label;
-      btn.title = `${service.tooltip}`;
+
+      const getCurrentProgress = () =>
+        typeof progressProvider === 'function' ? progressProvider() : progressProvider;
+
+      if (typeof service.getTooltip === 'function') {
+        const updateTooltip = () => {
+          btn.title = service.getTooltip(animeUrl, getCurrentProgress());
+        };
+        updateTooltip();
+        btn.addEventListener('mouseenter', updateTooltip);
+        bahaTooltipEntries.push({ btn, update: updateTooltip });
+      } else {
+        btn.title = `${service.tooltip}`;
+      }
 
       btn.onclick = (e) => {
         e.preventDefault();
         e.stopPropagation();
 
         let currentTitle = typeof titleOrGetter === 'function' ? titleOrGetter() : titleOrGetter;
-        let currentProgress =
-          typeof progressProvider === 'function' ? progressProvider() : progressProvider;
+        let currentProgress = getCurrentProgress();
 
         service.action(currentTitle, currentProgress, btn, animeUrl);
       };
